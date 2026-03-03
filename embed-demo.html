@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Embed Demo — Nummus Community Crypto Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #0f1710; color: #dce8e0; margin: 0; padding: 40px 20px; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 24px; color: #ffc42c; margin-bottom: 6px; }
+    .sub { color: #8aaa96; font-size: 14px; margin-bottom: 32px; }
+    h2 { font-size: 15px; font-weight: 600; color: #fff; margin: 28px 0 10px; }
+    .code-block {
+      background: #161f1a;
+      border: 1px solid #253020;
+      border-left: 3px solid #ffc42c;
+      border-radius: 8px;
+      padding: 18px 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #9ab5a4;
+      white-space: pre-wrap;
+      word-break: break-all;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute; top: 12px; right: 12px;
+      background: #ffc42c; color: #0f1710;
+      border: none; border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px; font-weight: 700;
+      padding: 5px 12px; cursor: pointer;
+    }
+    .copy-btn:hover { background: #e0a800; }
+    .note {
+      background: rgba(255,196,44,0.07);
+      border: 1px solid rgba(255,196,44,0.2);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #dce8e0;
+      margin-top: 16px;
+    }
+    .note strong { color: #ffc42c; }
+    .preview-label { font-size: 12px; color: #8aaa96; margin: 28px 0 10px; }
+    iframe { width: 100%; height: 600px; border: 1px solid #253020; border-radius: 8px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Embed the Nummus Community Crypto Guide</h1>
+  <p class="sub">Copy any of the code snippets below to embed the guide on your website, HighLevel page, or any HTML-compatible platform.</p>
+
+  <h2>Option 1 — Full-height iframe (recommended)</h2>
+  <div class="code-block" id="code1"><button class="copy-btn" onclick="copyCode('code1')">Copy</button>&lt;iframe
+  src="YOUR_HOSTED_URL_HERE"
+  width="100%"
+  height="900"
+  style="border:none; border-radius:10px; overflow:hidden;"
+  title="Nummus Community Crypto Guide"
+  loading="lazy"
+&gt;&lt;/iframe&gt;</div>
+
+  <h2>Option 2 — Responsive auto-height (requires a small script)</h2>
+  <div class="code-block" id="code2"><button class="copy-btn" onclick="copyCode('code2')">Copy</button>&lt;iframe
+  id="nummus-guide"
+  src="YOUR_HOSTED_URL_HERE"
+  width="100%"
+  style="border:none; border-radius:10px; min-height:800px;"
+  title="Nummus Community Crypto Guide"
+  loading="lazy"
+  scrolling="yes"
+&gt;&lt;/iframe&gt;
+
+&lt;script&gt;
+  // Auto-resize iframe to content height
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'nummus-height') {
+      document.getElementById('nummus-guide').style.height = e.data.height + 'px';
+    }
+  });
+&lt;/script&gt;</div>
+
+  <h2>Option 3 — Fixed viewport embed (for sidebars or columns)</h2>
+  <div class="code-block" id="code3"><button class="copy-btn" onclick="copyCode('code3')">Copy</button>&lt;div style="position:relative; width:100%; padding-top:140%; overflow:hidden; border-radius:10px;"&gt;
+  &lt;iframe
+    src="YOUR_HOSTED_URL_HERE"
+    style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+    title="Nummus Community Crypto Guide"
+    loading="lazy"
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;</div>
+
+  <div class="note">
+    <strong>How to host the guide:</strong> Upload the <code>index.html</code> and <code>nc_logo.jpeg</code> files to any web host (your own domain, Netlify, GitHub Pages, Google Sites, etc.). Replace <code>YOUR_HOSTED_URL_HERE</code> in the embed code with the public URL of your hosted <code>index.html</code> file.<br/><br/>
+    <strong>HighLevel users:</strong> Use a Custom HTML element block and paste Option 1 or Option 2 directly into it. Set the section width to 100% for best results.
+  </div>
+
+  <p class="preview-label">Live preview of the guide (embedded via iframe):</p>
+  <iframe src="index.html" title="Nummus Community Crypto Guide Preview"></iframe>
+</div>
+
+<script>
+  function copyCode(id) {
+    const el = document.getElementById(id);
+    const text = el.innerText.replace('Copy', '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = el.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+</script>
+</body>
+</html>
